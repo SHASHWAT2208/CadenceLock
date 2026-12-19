@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="CadenceLock — a local-first keystroke dynamics authentication demo.">
+  <title>CadenceLock — Behavioral Access Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CadenceLock home"><span class="brand-mark">C<span>/</span></span><span>CADENCE<span class="brand-light">LOCK</span><small>BEHAVIORAL ACCESS LAB</small></span></a>
+      <div class="top-meta"><span class="live-dot"></span> LOCAL SESSION <span class="meta-divider"></span><span id="clock">--:--:--</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A DIFFERENT KIND OF IDENTITY SIGNAL</div>
+          <h1>Your rhythm.<br><em>Your signature.</em></h1>
+          <p>CadenceLock studies the tiny pauses between your keystrokes to create a behavioral typing profile — then checks whether your rhythm feels familiar.</p>
+          <div class="hero-tags"><span>01 / ENROLL</span><span>02 / LEARN</span><span>03 / VERIFY</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration of a typing rhythm waveform">
+          <div class="visual-top"><span>LIVE SIGNAL</span><span class="signal-state"><i></i> READY</span></div>
+          <div class="wave-wrap">
+            <div class="wave-grid"></div>
+            <svg viewBox="0 0 520 150" role="img" aria-label="Decorative waveform">
+              <path class="wave-glow" d="M0 85 L35 85 52 52 70 112 91 76 110 85 142 85 160 32 179 126 199 67 220 85 251 85 269 49 287 108 308 85 342 85 360 22 379 132 400 65 421 85 450 85 468 48 486 105 520 85"/>
+              <path class="wave-line" d="M0 85 L35 85 52 52 70 112 91 76 110 85 142 85 160 32 179 126 199 67 220 85 251 85 269 49 287 108 308 85 342 85 360 22 379 132 400 65 421 85 450 85 468 48 486 105 520 85"/>
+            </svg>
+          </div>
+          <div class="visual-bottom"><span>INTER-KEY LATENCY</span><strong>ms <b>·</b> cadence profile</strong></div>
+          <div class="visual-index">CL / 02.0</div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading"><div><span class="eyebrow">THE WORKSPACE</span><h2>Build a typing profile</h2></div><span class="section-note">YOUR DATA STAYS IN THIS BROWSER</span></div>
+        <div class="panels">
+          <section class="panel enrollment-panel">
+            <div class="panel-heading"><div class="step-number">01</div><div><h3>Enrollment</h3><p>Teach the system your natural cadence.</p></div><span class="panel-status" id="enrollStatus">NOT ENROLLED</span></div>
+            <div class="field-label-row"><label for="phrase">YOUR PASSPHRASE</label><span>3 matching samples required</span></div>
+            <input id="phrase" class="text-input" type="text" autocomplete="off" spellcheck="false" maxlength="48" placeholder="Create a passphrase (3–48 characters)" aria-describedby="phraseHelp">
+            <p class="field-help" id="phraseHelp">Use a phrase you can repeat consistently. Avoid personal or sensitive passwords.</p>
+            <div class="enroll-progress"><div class="progress-copy"><span id="sampleLabel">SAMPLE 0 OF 3</span><span id="progressPercent">0%</span></div><div class="progress-track"><span id="progressBar"></span></div></div>
+            <button id="enrollBtn" class="primary-btn" type="button"><span class="btn-icon">＋</span> Begin enrollment <span class="btn-arrow">↗</span></button>
+            <div class="capture-box" id="enrollCapture" hidden>
+              <div class="capture-top"><span class="capture-pulse"></span><span id="enrollPrompt">TYPE YOUR PASSPHRASE</span><span class="capture-count" id="enrollCount">0 / 0</span></div>
+              <input id="enrollInput" class="capture-input" type="password" autocomplete="off" spellcheck="false" aria-label="Type your passphrase for enrollment">
+              <p id="enrollFeedback" class="capture-feedback" aria-live="polite">Start typing naturally. Timing begins with your first key.</p>
+            </div>
+            <div class="sample-pills" id="samplePills"><span class="sample-pill active">01 <i>WAITING</i></span><span class="sample-pill">02 <i>WAITING</i></span><span class="sample-pill">03 <i>WAITING</i></span></div>
+          </section>
+
+          <section class="panel verify-panel">
+            <div class="panel-heading"><div class="step-number">02</div><div><h3>Verification</h3><p>Compare a fresh attempt with your profile.</p></div><span class="panel-status" id="profileStatus">PROFILE LOCKED</span></div>
+            <div class="verify-lock" id="verifyLock"><div class="lock-icon">⌑</div><strong>Profile required</strong><span>Complete enrollment to activate verification.</span></div>
+            <div class="capture-box verify-capture" id="verifyCapture" hidden>
+              <div class="capture-top"><span class="capture-pulse"></span><span>VERIFY YOUR CADENCE</span><span class="capture-count" id="verifyCount">0 / 0</span></div>
+              <input id="verifyInput" class="capture-input" type="password" autocomplete="off" spellcheck="false" aria-label="Type your passphrase for verification">
+              <p id="verifyFeedback" class="capture-feedback" aria-live="polite">Type your enrolled passphrase.</p>
+            </div>
+            <div class="verify-actions"><button id="verifyBtn" class="primary-btn" type="button" disabled>Start verification <span class="btn-arrow">↗</span></button><button id="resetBtn" class="text-btn" type="button">Reset profile</button></div>
+            <div class="result-card" id="resultCard" aria-live="polite"><div class="result-symbol">◌</div><div><strong id="resultTitle">Awaiting verification</strong><p id="resultText">Your latest comparison will appear here.</p></div><div class="result-score"><strong id="resultScore">—</strong><span>MATCH</span></div></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="analysis-grid">
+        <section class="panel analysis-panel">
+          <div class="panel-heading compact"><div><span class="eyebrow">SIGNAL ANALYSIS</span><h3>Cadence comparison</h3></div><span class="chart-unit">INTER-KEY GAP / MS</span></div>
+          <div class="chart-legend"><span><i class="legend-dot expected"></i> ENROLLED AVERAGE</span><span><i class="legend-dot actual"></i> LATEST ATTEMPT</span></div>
+          <div class="chart" id="cadenceChart"><div class="chart-empty"><span>〰</span>Complete enrollment and verification to see your rhythm comparison.</div></div>
+          <div class="chart-foot"><span id="chartSummary">NO COMPARISON DATA</span><span>PER-INTERVAL VIEW</span></div>
+        </section>
+        <section class="panel settings-panel">
+          <div class="panel-heading compact"><div><span class="eyebrow">MATCH CONFIGURATION</span><h3>Set your threshold</h3></div><span class="settings-icon">⌘</span></div>
+          <div class="setting-block"><div class="setting-title"><label for="tolerance">Timing tolerance</label><strong id="toleranceValue">25%</strong></div><input id="tolerance" type="range" min="5" max="60" value="25"><div class="range-labels"><span>STRICT · 5%</span><span>FLEXIBLE · 60%</span></div><p>Each interval is considered a match when its relative timing error is within this range.</p></div>
+          <div class="setting-divider"></div>
+          <div class="setting-title mode-title"><div><strong>Normalized rhythm</strong><span>Compare relative rhythm, not absolute speed.</span></div><label class="switch"><input id="normalized" type="checkbox"><span></span></label></div>
+          <div class="setting-note"><span>i</span><p>Normalized mode scales each attempt to its own average interval. This can tolerate faster or slower overall typing, but is less strict.</p></div>
+          <div class="setting-divider"></div>
+          <div class="setting-title mode-title"><div><strong>Recent attempts</strong><span>Keep a local history of the last five checks.</span></div><span class="history-count" id="historyCount">0 / 5</span></div>
+        </section>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-heading compact"><div><span class="eyebrow">ACTIVITY LOG</span><h3>Recent attempts</h3></div><button id="clearHistoryBtn" class="text-btn" type="button">Clear history</button></div>
+        <div class="history-table-wrap"><table><thead><tr><th>RESULT</th><th>TIME</th><th>SIMILARITY</th><th>MATCHED GAPS</th><th>MODE</th></tr></thead><tbody id="historyBody"><tr class="empty-row"><td colspan="5">No verification attempts yet.</td></tr></tbody></table></div>
+      </section>
+      <footer><div class="footer-brand">CADENCE<span>LOCK</span> <small>v2.0 / LITE</small></div><p>Behavioral typing demo · Not a production authentication system</p><span>LOCAL-FIRST BY DESIGN <b>●</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
